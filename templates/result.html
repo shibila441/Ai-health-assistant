@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+</head>
+
+<body>
+    {% include "navbar.html" %}
+
+<div class="container text-center mt-5">
+
+    <h1>
+        Heart Disease Prediction Result
+    </h1>
+    <p>Based on the health information you entered </p>
+    <div class="card mt-4 shadow">
+        <div class="card-body">
+            <h3>prediction</h3>
+            {% if "High Risk" in result %}
+
+            <h2 class="text-danger">
+                {{ result }}
+            </h2>
+            
+            {% else %}
+            
+            <h2 class="text-success">
+                {{ result }}
+            </h2>
+            
+            {% endif %}
+            <div class="alert alert-info mt-3">
+                <h5>Confidence</h5>
+                <h3>{{ confidence }}%</h3>
+            </div>
+            <hr>
+
+           {% if "High Risk" in result %}
+
+           <div class="alert alert-danger mt-3">
+               <h4>Recommendation</h4>
+           
+               <ul>
+                   {% for item in recommendation %}
+                       <li>{{ item }}</li>
+                   {% endfor %}
+               </ul>
+           </div>
+           
+           {% else %}
+           
+           <div class="alert alert-success mt-3">
+               <h4>Recommendation</h4>
+           
+               <ul>
+                   {% for item in recommendation %}
+                       <li>{{ item }}</li>
+                   {% endfor %}
+               </ul>
+           </div>
+           
+           {% endif %}
+        
+       
+       <a href="/predict" class="btn btn-danger">
+        Predict Again
+    </a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Health Assistant</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    {% include "navbar.html" %}
+    <div class="container">
+
+    <nav class="d-flex  justify-content-between align-items-center">
+
+        <h2>❤️ AI Health Assistant</h2>
+
+        <a href="/" class="btn btn-outline-danger">Home</a>
+
+    </nav>
+
+    <section class="py-5 min-vh-100">
+
+        <div class="row align-items-center g-5">
+    
+            <div class="col-md-6">
+    
+                <h1 class="display-4 fw-bold">
+                    ❤️ AI-Powered <br>
+                    Heart Disease Prediction</h1>
+    
+                <p class="lead">
+                    Detect heart disease risk early using Machine Learning and receive instant results.</p>
+    
+                <a href="/predict" class="btn btn-danger btn-lg">
+                    Get Started
+                </a>
+                <a href="/signup" class="btn btn-outline-primary btn-lg mt-3">
+                    Create Account
+                </a>
+                <a href="/login" class="btn btn-success btn-lg mt-3">
+                    Login
+                </a>
+                <div class="row mt-4 text-center">
+
+                    <div class="col-4">
+                        <h4>{{ total_users }}</h4>
+                        <small>Users</small>
+                    </div>
+                
+                    <div class="col-4">
+                        <h4>{{ total_predictions }}</h4>
+                        <small>Predictions</small>
+                    </div>
+                
+                    <div class="col-4">
+                        <h4>95%</h4>
+                        <small>Accuracy</small>
+                    </div>
+                
+                </div>
+    
+            </div>
+    
+            <div class="col-md-6">
+
+                
+                <img  class="img-fluid" src="{{ url_for('static', filename='images/heart.png') }}">
+    
+                
+    
+            </div>
+    
+        </div>
+    
+    </section>
+
+        
+    </div>
+
+</body>
+</html>

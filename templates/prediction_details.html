@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="mb-4">Prediction Details</h2>
+
+        <p><strong>Age:</strong> {{ prediction.age }}</p>
+        <p><strong>Gender:</strong>
+            {% if prediction.gender == 1 %}
+                Male
+            {% else %}
+                Female
+            {% endif %}
+        </p>
+        
+        <p><strong>Chest Pain Type:</strong>
+            {% if prediction.chest_pain_type == 1 %}
+                Typical Angina
+            {% elif prediction.chest_pain_type == 2 %}
+                Atypical Angina
+            {% elif prediction.chest_pain_type == 3 %}
+                Non-anginal Pain
+            {% else %}
+                Asymptomatic
+            {% endif %}
+            </p>
+        
+        <p><strong>Fasting Blood Sugar:</strong>
+            {% if prediction.fbs == 1 %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+        </p>
+        
+        <p><strong>Rest ECG:</strong> {{ prediction.restecg }}</p>
+        
+        <p><strong>Exercise Induced Angina:</strong>
+            {% if prediction.exercise_induced_angina == 1 %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+        </p>
+        
+        <p><strong>Old Peak:</strong> {{ prediction.oldpeak }}</p>
+        
+        <p><strong>Slope:</strong>
+            {% if prediction.slope == 1 %}
+                Upsloping
+            {% elif prediction.slope == 2 %}
+                Flat
+            {% else %}
+                Downsloping
+            {% endif %}
+        </p>
+        
+        <p><strong>Major Vessels:</strong> {{ prediction.ca }}</p>
+        
+        <p><strong>Thal:</strong>
+            {% if prediction.thal == 3 %}
+                Normal
+            {% elif prediction.thal == 6 %}
+                Fixed Defect
+            {% else %}
+                Reversible Defect
+            {% endif %}
+        </p>
+
+        <p><strong>Blood Pressure:</strong> {{ prediction.resting_blood_pressure }}</p>
+
+        <p><strong>Cholesterol:</strong> {{ prediction.cholesterol }}</p>
+
+        <p><strong>Maximum Heart Rate:</strong> {{ prediction.maximum_heart_rate }}</p>
+
+        <p><strong>Result:</strong> {{ prediction.result }}</p>
+
+        <p><strong>Confidence:</strong> {{ prediction.confidence }}%</p>
+
+        <p><strong>Date:</strong> {{ prediction.date }}</p>
+        <a href="/download_report/{{ prediction._id }}" class="btn btn-success">
+            Download PDF
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

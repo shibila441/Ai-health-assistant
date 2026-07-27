@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    {% include "navbar.html" %}
+    <a href="/history" class="btn btn-success">
+        My Prediction History
+    </a>
+    <a href="/logout" class="btn btn-danger">
+        Logout
+    </a>
+
+
+<div class="container mt-5">
+
+    <h1 class="text-danger">❤️ Heart Disease Prediction</h1>
+
+    <p>Enter your health details below.</p>
+
+    <form action="/predict" method="POST">
+
+        <!-- Age -->
+        <div class="mb-3">
+            <label class="form-label">
+                Age
+            </label>
+
+            <input
+                type="number"
+                name="age"
+                class="form-control"
+                placeholder="Enter your age"
+                required>
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-3">
+            <label class="form-label">
+                Gender
+            </label>
+
+            <select
+                name="gender"
+                class="form-select"
+                required>
+
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+
+            </select>
+        </div>
+
+        <!-- Chest Pain Type -->
+        <div class="mb-3">
+            <label class="form-label">
+                Chest Pain Type
+            </label>
+
+            <select
+                name="chest_pain_type"
+                class="form-select"
+                required>
+
+                <option value="">Select Chest Pain Type</option>
+                <option>Typical Angina</option>
+                <option>Atypical Angina</option>
+                <option>Non-anginal Pain</option>
+                <option>Asymptomatic</option>
+
+            </select>
+        </div>
+
+        <!-- Resting Blood Pressure -->
+        <div class="mb-3">
+            <label class="form-label">
+                Resting Blood Pressure (mmHg)
+            </label>
+
+            <input
+                type="number"
+                name="resting_blood_pressure"
+                class="form-control"
+                placeholder="Enter resting blood pressure"
+                required>
+
+        </div>
+
+        <!-- Cholesterol -->
+        <div class="mb-3">
+            <label class="form-label">
+                Cholesterol (mg/dL)
+            </label>
+
+            <input
+                type="number"
+                name="cholesterol"
+                class="form-control"
+                placeholder="Enter cholesterol level"
+                required>
+
+        </div>
+
+        <!-- Fasting Blood Sugar -->
+        <div class="mb-3">
+            <label class="form-label">
+                Fasting Blood Sugar
+            </label>
+
+            <select
+                name="fbs"
+                class="form-select"
+                required>
+
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+
+            </select>
+        </div>
+
+        <!-- Resting ECG -->
+        <div class="mb-3">
+            <label class="form-label">
+                Resting ECG
+            </label>
+
+            <select
+                name="restecg"
+                class="form-select"
+                required>
+
+                <option value="">Select</option>
+                <option>Normal</option>
+                <option>ST-T Wave Abnormality</option>
+                <option>Left Ventricular Hypertrophy</option>
+
+            </select>
+        </div>
+
+        <!-- Maximum Heart Rate -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Maximum Heart Rate
+            </label>
+
+            <input
+                type="number"
+                name="maximum_heart_rate"
+                class="form-control"
+                placeholder="Enter maximum heart rate"
+                required>
+
+        </div>
+
+        <!-- Exercise Induced Angina -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Exercise Induced Angina
+            </label>
+
+            <select
+                name="exercise_induced_angina"
+                class="form-select"
+                required>
+
+                <option value="">Select</option>
+
+                <option>Yes</option>
+
+                <option>No</option>
+
+            </select>
+
+        </div>
+
+        <!-- Oldpeak -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Oldpeak
+            </label>
+
+            <input
+                type="number"
+                step="0.1"
+                name="oldpeak"
+                class="form-control"
+                placeholder="Enter oldpeak"
+                required>
+
+        </div>
+
+        <!-- Slope -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Slope
+            </label>
+
+            <select
+                name="slope"
+                class="form-select"
+                required>
+
+                <option value="">Select</option>
+
+                <option>Upsloping</option>
+
+                <option>Flat</option>
+
+                <option>Downsloping</option>
+
+            </select>
+
+        </div>
+
+        <!-- Number of Major Vessels -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Number of Major Vessels (0-3)
+            </label>
+
+            <input
+                type="number"
+                name="ca"
+                min="0"
+                max="3"
+                class="form-control"
+                placeholder="Enter value between 0 and 3"
+                required>
+
+        </div>
+
+        <!-- Thal -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Thal
+            </label>
+
+            <select
+                name="thal"
+                class="form-select"
+                required>
+
+                <option value="">Select</option>
+
+                <option>Normal</option>
+
+                <option>Fixed Defect</option>
+
+                <option>Reversible Defect</option>
+
+            </select>
+
+        </div>
+
+        <button type="submit" class="btn btn-danger btn-lg">
+            Predict
+        </button>
+        {% if result %}
+         <div class="alert alert-info mt-4">
+            <h4>{{result}}</h4>
+         </div>
+         {% endif %}
+
+    </form>
+
+</div>
+
+</body>
+</html>
